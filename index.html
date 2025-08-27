@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Vivek Kumar">
+        <meta name="description"
+            content="A visualization of sorting algorithms like Quick Sort, Merge Sort, Heap Sort, Selection Sort, Insertion Sort and Bubble Sort">
+        <title>Sorting Visualizer</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="shortcut icon" href="sorting.png" type="image/x-icon">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </head>
+
+    <body>
+        <header>
+            <h1>Sorting Visualizer</h1>
+        </header>
+        <main>
+            <div class="control__range">
+                <div class="range nowrap">
+                    <button id="newarr">New Array</button>
+                    <label for="size">Size:</label>
+                    <input type="range" name="size" id="size" min="1" max="100" step="1" value="50">
+                    <span id="arraysize" class="rangevalue">50</span>
+                </div>
+                <div class="range nowrap">
+                    <label for="speed">Speed:</label>
+                    <input type="range" name="speed" id="speed" min="1" max="100" step="1" value="35">
+                    <span id="speedvalue" class="rangevalue">35</span>
+                </div>
+            </div>
+
+            <div class="control__button">
+                <button id="bubble">Bubble Sort</button>
+                <button id="selection">Selection Sort</button>
+                <button id="insertion">Insertion Sort</button>
+                <button id="quick">Quick Sort</button>
+                <button id="merge">Merge Sort</button>
+                <button id="heap">Heap Sort</button>
+            </div>
+
+            <div id="bar"></div>
+        </main>
+
+        <footer>
+    <span>Made By Vivek Kumar</span>
+    <div class="footer-links">
+        <a href="https://github.com/VIVEKKR79" target="_blank" aria-label="GitHub Profile">
+            <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/vivek-kumar-ba306a260/" target="_blank" aria-label="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://www.geeksforgeeks.org/user/vivek7lwju/" target="_blank" aria-label="LeetCode Profile">
+            <i class="fa-solid fa-code"></i>
+        </a>
+    </div>
+</footer>
+
+        <script src="JS/sorting.js"></script>
+        <script src="JS/bubble.js"></script>
+        <script src="JS/selection.js"></script>
+        <script src="JS/insertion.js"></script>
+        <script src="JS/quick.js"></script>
+        <script src="JS/merge.js"></script>
+        <script src="JS/heap.js"></script>
+
+    </body>
+
+</html>

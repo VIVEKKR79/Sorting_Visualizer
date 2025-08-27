@@ -1,0 +1,240 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
+
+/* || RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* || VARIABLES - MINIMALIST DARK THEME */
+:root {
+    --BGCOLOR: #0d1117;
+    --HEADER-BGCOLOR: #161b22;
+    --FONT-COLOR: #c9d1d9;
+    --BUTTON-BGCOLOR: #21262d;
+    --BUTTON-HOVER-BGCOLOR: #30363d;
+    --BUTTON-BORDER: #30363d;
+    --BAR-COLOR: #8b949e;
+    --ACCENT-BLUE: #58a6ff;
+    --BORDER-RADIUS: 6px;
+}
+
+/* || GENERAL STYLES */
+body {
+    font: 1.5rem "Nunito", sans-serif;
+    background-color: var(--BGCOLOR);
+    color: var(--FONT-COLOR);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: var(--HEADER-BGCOLOR);
+    color: var(--FONT-COLOR);
+    text-align: center;
+    padding: 0.5rem;
+    letter-spacing: 0.1em;
+}
+
+main {
+    flex-grow: 1; /* Allows main to grow and fill space */
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    margin: 0 auto;
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.control__button {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.control__range {
+    display: flex;
+    color: var(--FONT-COLOR);
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 1.5rem;
+    font-weight: bold;
+    align-items: center;
+}
+
+.range {
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+}
+
+button {
+    background-color: var(--BUTTON-BGCOLOR);
+    border: 1px solid var(--BUTTON-BORDER);
+    color: var(--FONT-COLOR);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    border-radius: var(--BORDER-RADIUS);
+    transition: background-color 0.2s ease-in-out;
+}
+
+button:hover,
+button:focus {
+    background-color: var(--BUTTON-HOVER-BGCOLOR);
+    border-color: var(--ACCENT-BLUE);
+}
+
+.rangevalue {
+    display: inline-block;
+    border: 1px solid var(--BUTTON-BORDER);
+    padding: 3px 10px;
+    border-radius: var(--BORDER-RADIUS);
+    background-color: var(--BUTTON-BGCOLOR);
+    margin-left: 0.5rem;
+}
+
+/* BARS */
+#bar {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    flex-grow: 1; /* ** THIS IS THE KEY FIX ** -- makes the bar container grow */
+    padding: 10px;
+    min-height: 100px; /* Ensures it has a minimum height */
+}
+
+.baritem {
+    background: var(--BAR-COLOR);
+    width: 100%;
+    margin: 0 1px;
+    border-top-right-radius: 2px;
+    border-top-left-radius: 2px;
+}
+
+/* CUSTOM SLIDER STYLES */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    width: 20vw;
+    min-width: 200px;
+    margin: 1rem;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    background: var(--BUTTON-BGCOLOR);
+    height: 0.5rem;
+    border-radius: var(--BORDER-RADIUS);
+}
+input[type="range"]::-moz-range-track {
+    background: var(--BUTTON-BGCOLOR);
+    height: 0.5rem;
+    border-radius: var(--BORDER-RADIUS);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -6px;
+    background-color: var(--ACCENT-BLUE);
+    height: 1.25rem;
+    width: 1.25rem;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+input[type="range"]::-moz-range-thumb {
+    border: none;
+    border-radius: 50%;
+    background-color: var(--ACCENT-BLUE);
+    height: 1.25rem;
+    width: 1.25rem;
+    border: 2px solid #fff;
+}
+
+/* FOOTER STYLES */
+footer {
+    background-color: var(--HEADER-BGCOLOR);
+    color: var(--FONT-COLOR);
+    text-align: center;
+    padding: 1rem;
+    letter-spacing: 0.1em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: var(--FONT-COLOR);
+    font-size: 1.8rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.footer-links a:hover {
+    transform: scale(1.2);
+    color: var(--ACCENT-BLUE);
+}
+
+/* || TABLET RESPONSIVE STYLES */
+@media (max-width: 1024px) {
+    body {
+        font-size: 1.3rem;
+    }
+    
+    input[type="range"] {
+        width: 25vw;
+    }
+}
+
+/* || PHONE RESPONSIVE STYLES */
+@media (max-width: 600px) {
+    body {
+        font-size: 1.1rem;
+    }
+
+    main {
+        width: 100%;
+        padding: 0.5rem;
+    }
+
+    .control__range {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .control__button {
+        flex-direction: column;
+        width: 90%;
+        gap: 0.5rem;
+    }
+
+    button {
+        width: 100%;
+        margin: 0.2rem 0;
+    }
+    
+    input[type="range"] {
+        width: 80vw;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .footer-links a {
+        font-size: 1.5rem;
+    }
+}
